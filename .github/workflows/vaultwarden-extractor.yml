@@ -71,7 +71,7 @@ jobs:
 
       - name: Extract Docker image
         run: |
-          CONTAINER_ID=$(docker create --platform ${{ matrix.platform }} vaultwarden/server:latest-alpine)
+          CONTAINER_ID=$(docker create --platform ${{ matrix.platform }} vaultwarden/server:testing-alpine)
           mkdir -p extracted-${{ matrix.arch }}
           docker cp $CONTAINER_ID:/vaultwarden extracted-${{ matrix.arch }}/
           docker cp $CONTAINER_ID:/web-vault extracted-${{ matrix.arch }}/
